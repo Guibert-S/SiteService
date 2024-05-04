@@ -1,17 +1,18 @@
-package com.example.siteservice.ServiceClass;
+package com.example.siteservice.service;
 
 import com.example.siteservice.model.Site;
-import com.example.siteservice.RepositoryInterface.SiteRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.example.siteservice.repository.SiteRepository;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class SiteService {
-    @Autowired
-    private SiteRepository siteRepository;
+    private final SiteRepository siteRepository;
+
+    public SiteService(SiteRepository siteRepository) {
+        this.siteRepository = siteRepository;
+    }
 
     public List<Site> findAllSites() {
         return siteRepository.findAll();

@@ -1,8 +1,7 @@
-package com.example.siteservice.Controller;
+package com.example.siteservice.controller;
 
 import com.example.siteservice.model.Site;
-import com.example.siteservice.ServiceClass.SiteService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.example.siteservice.service.SiteService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,9 +10,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/sites")
 public class SiteController {
+    private final SiteService siteService;
 
-    @Autowired
-    private SiteService siteService;
+    public SiteController(SiteService siteService) {
+        this.siteService = siteService;
+    }
 
     @GetMapping
     public List<Site> getAllSites() {

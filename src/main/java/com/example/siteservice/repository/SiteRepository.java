@@ -1,4 +1,4 @@
-package com.example.siteservice.SiteRepository;
+package com.example.siteservice.repository;
 
 import com.example.siteservice.model.Site;
 import org.springframework.data.mongodb.repository.MongoRepository;
@@ -10,6 +10,6 @@ public interface SiteRepository extends MongoRepository<Site, String> {
     List<Site> findByIsParalympicTrue();
     List<Site> findByIsParalympicFalse();
 
-    @Query("{'location' : { $regex: ?0, $options: 'i' }}")
+    @Query("{'location': {$regex: ?0, $options: 'i'}}")
     List<Site> findByLocationRegex(String regex);
 }

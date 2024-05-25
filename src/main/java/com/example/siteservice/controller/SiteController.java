@@ -35,13 +35,25 @@ public class SiteController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Site> updateSite(@PathVariable String id, @RequestBody Site siteDetails) {
-        Site updatedSite = siteService.saveSite(siteDetails);
-        return ResponseEntity.ok(updatedSite);
+        return siteService.findSiteById(id)
+                .map(existingSite -> {
+                    existingSite.setName(siteDetails.getName());
+                    existingSite.setGeoInfo(siteDetails.getGeoInfo());
+                    existingSite.setParalympic(siteDetails.isParalympic());
+                    existingSite.setTrajets(siteDetails.getTrajets());
+                    Site updatedSite = siteService.saveSite(existingSite);
+                    return ResponseEntity.ok(updatedSite);
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteSite(@PathVariable String id) {
-        siteService.deleteSite(id);
-        return ResponseEntity.ok().build();
+        if (siteService.findSiteById(id).isPresent()) {
+            siteService.deleteSite(id);
+            return ResponseEntity.ok().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 }

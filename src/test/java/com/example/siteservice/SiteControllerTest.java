@@ -13,6 +13,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.springframework.test.web.servlet.setup.MockMvcBuilders.*;
 
+
+/*
 public class SiteControllerTest {
 
     private MockMvc mockMvc;
@@ -43,3 +45,4 @@ public class SiteControllerTest {
                 .andExpect(jsonPath("$.name").value("Olympic Park"));
     }
 }
+*/

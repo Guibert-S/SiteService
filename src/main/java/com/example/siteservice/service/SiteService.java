@@ -2,7 +2,9 @@ package com.example.siteservice.service;
 
 import com.example.siteservice.model.Site;
 import com.example.siteservice.repository.SiteRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -10,6 +12,7 @@ import java.util.Optional;
 public class SiteService {
     private final SiteRepository siteRepository;
 
+    @Autowired
     public SiteService(SiteRepository siteRepository) {
         this.siteRepository = siteRepository;
     }

@@ -1,7 +1,8 @@
-package com.example.siteservice.main;
+package com.example.siteservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
 
 @SpringBootApplication
 public class SiteServiceApplication {

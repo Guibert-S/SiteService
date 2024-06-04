@@ -68,6 +68,12 @@ public class SiteController {
         return new ResponseEntity<>(events, HttpStatus.OK);
     }
 
+    @GetMapping("/byParalympic/{isParalympic}")
+    public ResponseEntity<List<Site>> findByParalympic(@PathVariable("isParalympic") boolean isParalympic) {
+        List<Site> sites = siteService.findByParalympic(isParalympic);
+        return new ResponseEntity<>(sites, HttpStatus.OK);
+    }
+
 
 }
 

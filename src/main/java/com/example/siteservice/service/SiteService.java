@@ -35,5 +35,9 @@ public class SiteService {
 
     public List<Site> findSiteByName(String name) {return siteRepository.findByName(name);
     }
+
+    public List<Site> findByParalympic(boolean isParalympic) {
+        return siteRepository.findByIsParalympic(isParalympic); // Assuming repository method uses "isParalympic"
+    }
 }
 

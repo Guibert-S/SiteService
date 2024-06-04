@@ -11,11 +11,10 @@ import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
 
+import java.util.*;
+
+import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -107,6 +106,7 @@ class SiteControllerTest {
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(mockSites, response.getBody());
     }
+
 
 
 }

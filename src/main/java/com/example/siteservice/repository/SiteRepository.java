@@ -13,7 +13,7 @@ public interface SiteRepository extends MongoRepository<Site, String> {
     List<Site> findByName(String name);
 
     // Trouver les sites qui sont paralympiques
-    List<Site> findByParalympic(boolean isParalympic);
+    List<Site> findByIsParalympic(boolean isParalympic);
 
 
 }

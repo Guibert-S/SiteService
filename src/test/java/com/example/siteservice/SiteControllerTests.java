@@ -107,6 +107,39 @@ class SiteControllerTest {
         assertEquals(mockSites, response.getBody());
     }
 
+    @Test
+    void testFindByParalympic() {
+        // Préparation des données de test
+        Site paralympicSite = new Site("3", "Paralympic Site", null, true, null);
+        Site nonParalympicSite = new Site("4", "Non Paralympic Site", null, false, null);
+        List<Site> paralympicSites = Arrays.asList(paralympicSite);
+        List<Site> nonParalympicSites = Arrays.asList(nonParalympicSite);
+
+        // Simulation du comportement de SiteService
+        when(siteService.findByParalympic(true)).thenReturn(paralympicSites);
+        when(siteService.findByParalympic(false)).thenReturn(nonParalympicSites);
+
+        // Test pour récupérer les sites paralympiques
+        ResponseEntity<List<Site>> paralympicResponse = siteController.findByParalympic(true);
+        assertNotNull(paralympicResponse.getBody());
+        assertEquals(HttpStatus.OK, paralympicResponse.getStatusCode());
+        assertEquals(1, paralympicResponse.getBody().size());
+        assertEquals("Paralympic Site", paralympicResponse.getBody().get(0).getName());
+        assertTrue(paralympicResponse.getBody().get(0).isParalympic());
+
+        // Test pour récupérer les sites non paralympiques
+        ResponseEntity<List<Site>> nonParalympicResponse = siteController.findByParalympic(false);
+        assertNotNull(nonParalympicResponse.getBody());
+        assertEquals(HttpStatus.OK, nonParalympicResponse.getStatusCode());
+        assertEquals(1, nonParalympicResponse.getBody().size());
+        assertEquals("Non Paralympic Site", nonParalympicResponse.getBody().get(0).getName());
+        assertFalse(nonParalympicResponse.getBody().get(0).isParalympic());
+
+        // Vérification des appels à siteService
+        verify(siteService).findByParalympic(true);
+        verify(siteService).findByParalympic(false);
+    }
+
 
 
 }

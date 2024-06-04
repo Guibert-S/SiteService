@@ -2,10 +2,15 @@ package com.example.siteservice.controller;
 
 import com.example.siteservice.model.Site;
 import com.example.siteservice.service.SiteService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/sites")
@@ -56,4 +61,14 @@ public class SiteController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @GetMapping("/byName/{name}")
+    public ResponseEntity<List<Site>> getSiteByName(@PathVariable("name") String name) {
+        List<Site> events = siteService.findSiteByName(name);
+        return new ResponseEntity<>(events, HttpStatus.OK);
+    }
+
+
 }
+
+

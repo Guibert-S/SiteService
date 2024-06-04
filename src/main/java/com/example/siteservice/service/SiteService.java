@@ -32,4 +32,8 @@ public class SiteService {
     public void deleteSite(String id) {
         siteRepository.deleteById(id);
     }
+
+    public List<Site> findSiteByName(String name) {return siteRepository.findByName(name);
+    }
 }
+

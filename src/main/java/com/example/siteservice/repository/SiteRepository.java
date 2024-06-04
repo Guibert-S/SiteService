@@ -15,6 +15,5 @@ public interface SiteRepository extends MongoRepository<Site, String> {
     // Trouver les sites qui sont paralympiques
     List<Site> findByParalympic(boolean isParalympic);
 
-    // Trouver les sites par coordonnées géographiques
-    List<Site> findByGeoInfo_LonAndGeoInfo_Lat(double lon, double lat);
+
 }

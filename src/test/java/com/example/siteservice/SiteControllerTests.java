@@ -7,9 +7,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -87,4 +90,23 @@ class SiteControllerTest {
         assertTrue(response.getStatusCode().is2xxSuccessful());
         verify(siteService).deleteSite("1");
     }
+
+    @Test
+    public void testGetSiteByName_Found() throws Exception {
+        // Mock site data
+        String siteName = "Longchamps";
+        List<Site> mockSites = Collections.singletonList(new Site("1", "Longchamps", null, true, null));
+
+        // Mock SiteService behavior
+        Mockito.when(siteService.findSiteByName(siteName)).thenReturn(mockSites);
+
+        // Perform the test request
+        ResponseEntity<List<Site>> response = siteController.getSiteByName(siteName);
+
+        // Assert response status and body
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(mockSites, response.getBody());
+    }
+
+
 }
